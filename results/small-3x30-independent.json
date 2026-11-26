@@ -1,0 +1,338 @@
+{
+  "instance": "small-3x30",
+  "solver": {
+    "solver": "ALNS",
+    "allow_support": false,
+    "iters": 1200,
+    "seed": 1,
+    "runtime_s": 1.02
+  },
+  "routes": [
+    {
+      "vehicle": "K09",
+      "home": "D3",
+      "target": "D3",
+      "type": "S",
+      "depart": 480.0,
+      "return": 646.0055705920994,
+      "work_hours": 2.77,
+      "distance_km": 62.77,
+      "deadhead_km": 20.88,
+      "volume_m3": 3.76,
+      "load_rate": 0.94,
+      "cost": 398.1,
+      "orders": [
+        "O0018",
+        "O0017",
+        "O0020"
+      ],
+      "stops": [
+        {
+          "order": "O0018",
+          "arrive": 506.2,
+          "start": 543.0,
+          "leave": 551.4,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0017",
+          "arrive": 572.4,
+          "start": 572.4,
+          "leave": 577.5,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0020",
+          "arrive": 605.5,
+          "start": 605.5,
+          "leave": 614.7,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K07",
+      "home": "D3",
+      "target": "D3",
+      "type": "L",
+      "depart": 480.0,
+      "return": 853.1768105883115,
+      "work_hours": 6.22,
+      "distance_km": 69.38,
+      "deadhead_km": 8.11,
+      "volume_m3": 9.39,
+      "load_rate": 0.978,
+      "cost": 688.2,
+      "orders": [
+        "O0019",
+        "O0025",
+        "O0023",
+        "O0028"
+      ],
+      "stops": [
+        {
+          "order": "O0019",
+          "arrive": 526.3,
+          "start": 555.0,
+          "leave": 571.3,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0025",
+          "arrive": 583.0,
+          "start": 628.0,
+          "leave": 638.7,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0023",
+          "arrive": 666.6,
+          "start": 666.6,
+          "leave": 693.2,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0028",
+          "arrive": 711.7,
+          "start": 831.0,
+          "leave": 843.4,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K08",
+      "home": "D3",
+      "target": "D3",
+      "type": "S",
+      "depart": 480.0,
+      "return": 965.0278908325935,
+      "work_hours": 8.08,
+      "distance_km": 81.87,
+      "deadhead_km": 38.76,
+      "volume_m3": 3.85,
+      "load_rate": 0.963,
+      "cost": 440.1,
+      "orders": [
+        "O0014",
+        "O0030"
+      ],
+      "stops": [
+        {
+          "order": "O0014",
+          "arrive": 524.1,
+          "start": 540.0,
+          "leave": 555.2,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0030",
+          "arrive": 588.5,
+          "start": 899.0,
+          "leave": 906.9,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K01",
+      "home": "D1",
+      "target": "D1",
+      "type": "S",
+      "depart": 480.0,
+      "return": 1005.3489674761712,
+      "work_hours": 8.76,
+      "distance_km": 45.79,
+      "deadhead_km": 22.88,
+      "volume_m3": 3.98,
+      "load_rate": 0.995,
+      "cost": 360.7,
+      "orders": [
+        "O0001",
+        "O0003"
+      ],
+      "stops": [
+        {
+          "order": "O0001",
+          "arrive": 500.1,
+          "start": 645.0,
+          "leave": 651.2,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0003",
+          "arrive": 676.1,
+          "start": 954.0,
+          "leave": 971.0,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K05",
+      "home": "D2",
+      "target": "D2",
+      "type": "L",
+      "depart": 480.0,
+      "return": 908.5292368968171,
+      "work_hours": 7.14,
+      "distance_km": 65.21,
+      "deadhead_km": 19.54,
+      "volume_m3": 9.12,
+      "load_rate": 0.95,
+      "cost": 675.6,
+      "orders": [
+        "O0012",
+        "O0005",
+        "O0010"
+      ],
+      "stops": [
+        {
+          "order": "O0012",
+          "arrive": 512.7,
+          "start": 557.0,
+          "leave": 568.3,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0005",
+          "arrive": 597.2,
+          "start": 597.2,
+          "leave": 615.9,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0010",
+          "arrive": 630.1,
+          "start": 868.0,
+          "leave": 885.1,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K04",
+      "home": "D2",
+      "target": "D2",
+      "type": "M",
+      "depart": 480.0,
+      "return": 966.9981572536007,
+      "work_hours": 8.12,
+      "distance_km": 29.06,
+      "deadhead_km": 7.32,
+      "volume_m3": 6.23,
+      "load_rate": 0.973,
+      "cost": 435.6,
+      "orders": [
+        "O0009",
+        "O0004"
+      ],
+      "stops": [
+        {
+          "order": "O0009",
+          "arrive": 512.2,
+          "start": 633.0,
+          "leave": 652.5,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0004",
+          "arrive": 663.7,
+          "start": 938.0,
+          "leave": 957.2,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K06",
+      "home": "D2",
+      "target": "D2",
+      "type": "S",
+      "depart": 480.0,
+      "return": 678.4939232562135,
+      "work_hours": 3.31,
+      "distance_km": 82.11,
+      "deadhead_km": 21.23,
+      "volume_m3": 3.11,
+      "load_rate": 0.777,
+      "cost": 440.6,
+      "orders": [
+        "O0007",
+        "O0011"
+      ],
+      "stops": [
+        {
+          "order": "O0007",
+          "arrive": 532.9,
+          "start": 545.0,
+          "leave": 554.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "O0011",
+          "arrive": 599.7,
+          "start": 634.0,
+          "leave": 646.7,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "K03",
+      "home": "D1",
+      "target": "D1",
+      "type": "S",
+      "depart": 480.0,
+      "return": 636.1211448159037,
+      "work_hours": 2.6,
+      "distance_km": 74.33,
+      "deadhead_km": 37.16,
+      "volume_m3": 2.73,
+      "load_rate": 0.682,
+      "cost": 423.5,
+      "orders": [
+        "O0002"
+      ],
+      "stops": [
+        {
+          "order": "O0002",
+          "arrive": 543.0,
+          "start": 568.0,
+          "leave": 580.4,
+          "late_min": 0.0
+        }
+      ]
+    }
+  ],
+  "unserved": [
+    "O0015",
+    "O0024",
+    "O0029",
+    "O0022",
+    "O0021",
+    "O0016",
+    "O0026",
+    "O0027",
+    "O0006",
+    "O0013",
+    "O0008"
+  ],
+  "metrics": {
+    "total_cost": 17062.5,
+    "route_cost": 3862.5,
+    "unserved": 11,
+    "unserved_cost": 13200.0,
+    "distance_km": 510.5,
+    "deadhead_km": 175.9,
+    "deadhead_rate": 0.345,
+    "vehicles_used": 8,
+    "support_routes": 0,
+    "load_rate": 0.925,
+    "on_time_rate": 1.0,
+    "late_min": 0.0,
+    "penalty": 0.0,
+    "n_orders": 19,
+    "runtime_s": 1.02
+  }
+}
