@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="添加了benchmarks">
-      <change beforePath="$PROJECT_DIR$/data/benchmarks" beforeDir="false" />
-    </list>
+    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="添加了benchmarks" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -104,8 +102,10 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
@@ -130,7 +130,7 @@
       <workItem from="1795752832345" duration="163000" />
       <workItem from="1795772681866" duration="364000" />
       <workItem from="1795773073756" duration="578000" />
-      <workItem from="1795773670422" duration="441000" />
+      <workItem from="1795773670422" duration="761000" />
     </task>
     <task id="LOCAL-00001" summary="添加了benchmarks">
       <option name="closed" value="true" />
@@ -164,7 +164,31 @@
       <option name="project" value="LOCAL" />
       <updated>1795773744814</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="添加了benchmarks">
+      <option name="closed" value="true" />
+      <created>1795774195567</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795774195567</updated>
+    </task>
+    <task id="LOCAL-00006" summary="添加了benchmarks">
+      <option name="closed" value="true" />
+      <created>1795774393955</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795774393955</updated>
+    </task>
+    <task id="LOCAL-00007" summary="添加了benchmarks">
+      <option name="closed" value="true" />
+      <created>1795774438674</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1795774438674</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
