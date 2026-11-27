@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="添加了benchmarks">
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/benchmarks/In.zip" beforeDir="false" />
-    </list>
+    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="添加了benchmarks" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -30,23 +27,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000049299348093" />
-      <entry key="MS500" value="1.0868096959853193" />
-      <entry key="S2" value="1.5428027744521216" />
-      <entry key="S5" value="1.7831714073783274" />
-      <entry key="S10" value="1.8849697211647003" />
-      <entry key="S30" value="1.9600845271220244" />
-      <entry key="S60" value="1.9798390312301426" />
-      <entry key="M2" value="1.9898681888161387" />
-      <entry key="M5" value="1.9959348900888383" />
-      <entry key="M10" value="1.9979653751953712" />
-      <entry key="M15" value="1.998643123080694" />
-      <entry key="M30" value="1.9993213312447073" />
-      <entry key="H1" value="1.9996606080288986" />
-      <entry key="H2" value="1.9998302896136417" />
-      <entry key="H4" value="1.9999151412063134" />
-      <entry key="D1" value="1.9999858563676225" />
-      <entry key="W1" value="1.9999979794688414" />
+      <entry key="MS100" value="1.0000000000000049" />
+      <entry key="MS500" value="1.0024393776647065" />
+      <entry key="S2" value="1.4676417891711169" />
+      <entry key="S5" value="2.4126804351013353" />
+      <entry key="S10" value="3.0550926326354064" />
+      <entry key="S30" value="3.6435443797401033" />
+      <entry key="S60" value="3.81599737326406" />
+      <entry key="M2" value="3.906506573646729" />
+      <entry key="M5" value="3.9622381340348203" />
+      <entry key="M10" value="3.9810577772082016" />
+      <entry key="M15" value="3.9873581911754186" />
+      <entry key="M30" value="3.993672255325852" />
+      <entry key="H1" value="3.996834415698481" />
+      <entry key="H2" value="3.9984167796205208" />
+      <entry key="H4" value="3.999208282723364" />
+      <entry key="D1" value="3.9998680322448577" />
+      <entry key="W1" value="3.9999811470992155" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -68,23 +65,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5625292538746625" />
-      <entry key="MS500" value="0.9171549761608233" />
-      <entry key="S2" value="1.3725957832659894" />
-      <entry key="S5" value="1.6823636699873767" />
-      <entry key="S10" value="1.8272123556545006" />
-      <entry key="S30" value="1.9389754532963746" />
-      <entry key="S60" value="1.9690371331958834" />
-      <entry key="M2" value="1.984404197585151" />
-      <entry key="M5" value="1.9937340071962613" />
-      <entry key="M10" value="1.9968623728911543" />
-      <entry key="M15" value="1.9979072181558204" />
-      <entry key="M30" value="1.998953093510255" />
-      <entry key="H1" value="1.999476417797826" />
-      <entry key="H2" value="1.9997381766514104" />
-      <entry key="H4" value="1.999869080262807" />
-      <entry key="D1" value="1.9999781789238673" />
-      <entry key="W1" value="1.9999968826759815" />
+      <entry key="MS100" value="0.58236679323423" />
+      <entry key="MS500" value="0.8995306051438511" />
+      <entry key="S2" value="1.4008204863765255" />
+      <entry key="S5" value="2.340692074783358" />
+      <entry key="S10" value="3.001384959867404" />
+      <entry key="S30" value="3.619858313373093" />
+      <entry key="S60" value="3.8032783650936812" />
+      <entry key="M2" value="3.8999148369052508" />
+      <entry key="M5" value="3.9595439262085566" />
+      <entry key="M10" value="3.9797009360854996" />
+      <entry key="M15" value="3.9864514552363426" />
+      <entry key="M30" value="3.993217796906816" />
+      <entry key="H1" value="3.99660691334024" />
+      <entry key="H2" value="3.998302960087071" />
+      <entry key="H4" value="3.9991513558596568" />
+      <entry key="D1" value="3.9998585420589454" />
+      <entry key="W1" value="3.999979791300191" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -127,7 +124,7 @@
       <updated>1795686275403</updated>
       <workItem from="1795686278155" duration="5973000" />
       <workItem from="1795752832345" duration="163000" />
-      <workItem from="1795772681866" duration="304000" />
+      <workItem from="1795772681866" duration="364000" />
     </task>
     <task id="LOCAL-00001" summary="添加了benchmarks">
       <option name="closed" value="true" />
@@ -137,7 +134,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795772849835</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="添加了benchmarks">
+      <option name="closed" value="true" />
+      <created>1795773042483</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1795773042483</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
