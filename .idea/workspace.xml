@@ -28,23 +28,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000049" />
-      <entry key="MS500" value="1.0024393776647065" />
-      <entry key="S2" value="1.4676417891711169" />
-      <entry key="S5" value="2.4126804351013353" />
-      <entry key="S10" value="3.0550926326354064" />
-      <entry key="S30" value="3.6435443797401033" />
-      <entry key="S60" value="3.81599737326406" />
-      <entry key="M2" value="3.906506573646729" />
-      <entry key="M5" value="3.9622381340348203" />
-      <entry key="M10" value="3.9810577772082016" />
-      <entry key="M15" value="3.9873581911754186" />
-      <entry key="M30" value="3.993672255325852" />
-      <entry key="H1" value="3.996834415698481" />
-      <entry key="H2" value="3.9984167796205208" />
-      <entry key="H4" value="3.999208282723364" />
-      <entry key="D1" value="3.9998680322448577" />
-      <entry key="W1" value="3.9999811470992155" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000715508197158" />
+      <entry key="S5" value="1.0521341539465774" />
+      <entry key="S10" value="1.5009892717890696" />
+      <entry key="S30" value="3.312511786376061" />
+      <entry key="S60" value="4.3985863117295985" />
+      <entry key="M2" value="5.121707293450864" />
+      <entry key="M5" value="5.628062371149618" />
+      <entry key="M10" value="5.81041261229967" />
+      <entry key="M15" value="5.872790231740782" />
+      <entry key="M30" value="5.935982457397654" />
+      <entry key="H1" value="5.967887389145283" />
+      <entry key="H2" value="5.983917649831276" />
+      <entry key="H4" value="5.991952303093146" />
+      <entry key="D1" value="5.998657810469243" />
+      <entry key="W1" value="5.999808236421448" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -66,23 +66,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.58236679323423" />
-      <entry key="MS500" value="0.8995306051438511" />
-      <entry key="S2" value="1.4008204863765255" />
-      <entry key="S5" value="2.340692074783358" />
-      <entry key="S10" value="3.001384959867404" />
-      <entry key="S30" value="3.619858313373093" />
-      <entry key="S60" value="3.8032783650936812" />
-      <entry key="M2" value="3.8999148369052508" />
-      <entry key="M5" value="3.9595439262085566" />
-      <entry key="M10" value="3.9797009360854996" />
-      <entry key="M15" value="3.9864514552363426" />
-      <entry key="M30" value="3.993217796906816" />
-      <entry key="H1" value="3.99660691334024" />
-      <entry key="H2" value="3.998302960087071" />
-      <entry key="H4" value="3.9991513558596568" />
-      <entry key="D1" value="3.9998585420589454" />
-      <entry key="W1" value="3.999979791300191" />
+      <entry key="MS100" value="0.9075191553171609" />
+      <entry key="MS500" value="0.9807790039885513" />
+      <entry key="S2" value="0.9952280588719237" />
+      <entry key="S5" value="1.0488249802285878" />
+      <entry key="S10" value="1.4922829626045342" />
+      <entry key="S30" value="3.2989031016251826" />
+      <entry key="S60" value="4.388391473790102" />
+      <entry key="M2" value="5.115458952289154" />
+      <entry key="M5" value="5.625237245901022" />
+      <entry key="M10" value="5.808941077807275" />
+      <entry key="M15" value="5.871795736356728" />
+      <entry key="M30" value="5.9354783794761365" />
+      <entry key="H1" value="5.9676336247898965" />
+      <entry key="H2" value="5.983790334057096" />
+      <entry key="H4" value="5.99188853652481" />
+      <entry key="D1" value="5.998647167589237" />
+      <entry key="W1" value="5.999806715639452" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -112,6 +112,11 @@
     "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\大学\大四\毕业设计\vrp-mdcollab\data" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -130,7 +135,7 @@
       <workItem from="1795752832345" duration="163000" />
       <workItem from="1795772681866" duration="364000" />
       <workItem from="1795773073756" duration="578000" />
-      <workItem from="1795773670422" duration="761000" />
+      <workItem from="1795773670422" duration="931000" />
     </task>
     <task id="LOCAL-00001" summary="添加了benchmarks">
       <option name="closed" value="true" />
@@ -188,7 +193,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795774438674</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="添加了benchmarks">
+      <option name="closed" value="true" />
+      <created>1795774497613</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795774497613</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
