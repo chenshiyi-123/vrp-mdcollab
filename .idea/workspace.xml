@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="添加了benchmarks">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vrp-mdcollab.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vrp-mdcollab.iml" afterDir="false" />
+    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="实现单仓VRPTW（待考察）">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/metrics.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/metrics.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,23 +44,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000715508197158" />
-      <entry key="S5" value="1.0521341539465774" />
-      <entry key="S10" value="1.5009892717890696" />
-      <entry key="S30" value="3.312511786376061" />
-      <entry key="S60" value="4.3985863117295985" />
-      <entry key="M2" value="5.121707293450864" />
-      <entry key="M5" value="5.628062371149618" />
-      <entry key="M10" value="5.81041261229967" />
-      <entry key="M15" value="5.872790231740782" />
-      <entry key="M30" value="5.935982457397654" />
-      <entry key="H1" value="5.967887389145283" />
-      <entry key="H2" value="5.983917649831276" />
-      <entry key="H4" value="5.991952303093146" />
-      <entry key="D1" value="5.998657810469243" />
-      <entry key="W1" value="5.999808236421448" />
+      <entry key="MS100" value="1.0000000000570097" />
+      <entry key="MS500" value="1.0089596130455791" />
+      <entry key="S2" value="1.3922500864889165" />
+      <entry key="S5" value="2.157499822942841" />
+      <entry key="S10" value="2.8120877181938586" />
+      <entry key="S30" value="3.523447284053891" />
+      <entry key="S60" value="3.907600990405763" />
+      <entry key="M2" value="4.925667335865928" />
+      <entry key="M5" value="7.228314102407033" />
+      <entry key="M10" value="8.765159481744776" />
+      <entry key="M15" value="9.419078897185582" />
+      <entry key="M30" value="10.160099182117499" />
+      <entry key="H1" value="10.566893311767602" />
+      <entry key="H2" value="10.780052434974335" />
+      <entry key="H4" value="10.88916414982543" />
+      <entry key="D1" value="10.981406462235046" />
+      <entry key="W1" value="10.997340804295233" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -86,23 +82,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9075191553171609" />
-      <entry key="MS500" value="0.9807790039885513" />
-      <entry key="S2" value="0.9952280588719237" />
-      <entry key="S5" value="1.0488249802285878" />
-      <entry key="S10" value="1.4922829626045342" />
-      <entry key="S30" value="3.2989031016251826" />
-      <entry key="S60" value="4.388391473790102" />
-      <entry key="M2" value="5.115458952289154" />
-      <entry key="M5" value="5.625237245901022" />
-      <entry key="M10" value="5.808941077807275" />
-      <entry key="M15" value="5.871795736356728" />
-      <entry key="M30" value="5.9354783794761365" />
-      <entry key="H1" value="5.9676336247898965" />
-      <entry key="H2" value="5.983790334057096" />
-      <entry key="H4" value="5.99188853652481" />
-      <entry key="D1" value="5.998647167589237" />
-      <entry key="W1" value="5.999806715639452" />
+      <entry key="MS100" value="0.9659363289780375" />
+      <entry key="MS500" value="1.0019289454398448" />
+      <entry key="S2" value="1.3893375127325667" />
+      <entry key="S5" value="2.155646792792354" />
+      <entry key="S10" value="2.810910515608593" />
+      <entry key="S30" value="3.5229561708642896" />
+      <entry key="S60" value="3.90700302411545" />
+      <entry key="M2" value="4.9243344627490675" />
+      <entry key="M5" value="7.226717833030551" />
+      <entry key="M10" value="8.763994506725876" />
+      <entry key="M15" value="9.418197178703549" />
+      <entry key="M30" value="10.15959851236432" />
+      <entry key="H1" value="10.566626504898094" />
+      <entry key="H2" value="10.779914708796019" />
+      <entry key="H4" value="10.889094179472998" />
+      <entry key="D1" value="10.98139464442006" />
+      <entry key="W1" value="10.997339112182992" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -165,7 +161,7 @@
       <workItem from="1795775684973" duration="122000" />
       <workItem from="1795776123748" duration="225000" />
       <workItem from="1795825569988" duration="5759000" />
-      <workItem from="1795866925412" duration="4194000" />
+      <workItem from="1795866925412" duration="4522000" />
     </task>
     <task id="LOCAL-00001" summary="添加了benchmarks">
       <option name="closed" value="true" />
@@ -255,7 +251,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795775443774</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="实现单仓VRPTW（待考察）">
+      <option name="closed" value="true" />
+      <created>1795871573101</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1795871573101</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -274,7 +278,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="添加了benchmarks" />
-    <option name="LAST_COMMIT_MESSAGE" value="添加了benchmarks" />
+    <MESSAGE value="实现单仓VRPTW（待考察）" />
+    <option name="LAST_COMMIT_MESSAGE" value="实现单仓VRPTW（待考察）" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/vrp_mdcollab$solomon.coverage" NAME="solomon 覆盖结果" MODIFIED="1795871167388" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
