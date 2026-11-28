@@ -53,14 +53,9 @@ def build_solution(
         论文里报"运输成本"时应明确用哪一个。
     """
     unserved = list(unserved or [])
-    out, total_cost, total_dist, deadhead, late, penalty = (
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-    )
+    # 注意：第一个元素是路线明细列表，其余是累加型标量，不要写成同一个初始值。
+    out: List[dict] = []
+    total_cost, total_dist, deadhead, late, penalty = 0.0, 0.0, 0.0, 0.0, 0.0
     used_vehicles, support_routes = 0, 0
     volume = 0.0
 

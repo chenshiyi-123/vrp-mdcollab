@@ -1,0 +1,578 @@
+{
+  "instance": "R101-n50-thesis",
+  "solver": {
+    "solver": "ALNS",
+    "preset": "thesis",
+    "iters": 20000,
+    "time_limit": 20.0,
+    "seeds": 2
+  },
+  "routes": [
+    {
+      "vehicle": "V01",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 186.23154621172782,
+      "work_hours": 3.1,
+      "distance_km": 87.17,
+      "deadhead_km": 15.23,
+      "volume_m3": 54.0,
+      "load_rate": 0.338,
+      "cost": 517.9,
+      "orders": [
+        "C052",
+        "C051",
+        "C009",
+        "C020",
+        "C001"
+      ],
+      "stops": [
+        {
+          "order": "C052",
+          "arrive": 11.3,
+          "start": 52.0,
+          "leave": 62.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C051",
+          "arrive": 88.6,
+          "start": 88.6,
+          "leave": 98.6,
+          "late_min": 0.0
+        },
+        {
+          "order": "C009",
+          "arrive": 105.0,
+          "start": 105.0,
+          "leave": 115.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C020",
+          "arrive": 126.1,
+          "start": 126.1,
+          "leave": 136.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "C001",
+          "arrive": 152.6,
+          "start": 161.0,
+          "leave": 171.0,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V02",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 213.095023109729,
+      "work_hours": 3.55,
+      "distance_km": 86.54,
+      "deadhead_km": 21.1,
+      "volume_m3": 81.0,
+      "load_rate": 0.506,
+      "cost": 620.0,
+      "orders": [
+        "C062",
+        "C088",
+        "C007",
+        "C031",
+        "C010",
+        "C070"
+      ],
+      "stops": [
+        {
+          "order": "C062",
+          "arrive": 25.5,
+          "start": 58.0,
+          "leave": 68.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C088",
+          "arrive": 74.3,
+          "start": 74.3,
+          "leave": 84.3,
+          "late_min": 0.0
+        },
+        {
+          "order": "C007",
+          "arrive": 90.6,
+          "start": 90.6,
+          "leave": 100.6,
+          "late_min": 0.0
+        },
+        {
+          "order": "C031",
+          "arrive": 111.8,
+          "start": 111.8,
+          "leave": 121.8,
+          "late_min": 51.8
+        },
+        {
+          "order": "C010",
+          "arrive": 129.9,
+          "start": 129.9,
+          "leave": 139.9,
+          "late_min": 0.0
+        },
+        {
+          "order": "C070",
+          "arrive": 148.0,
+          "start": 182.0,
+          "leave": 192.0,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V03",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 213.095023109729,
+      "work_hours": 3.55,
+      "distance_km": 92.66,
+      "deadhead_km": 21.1,
+      "volume_m3": 111.0,
+      "load_rate": 0.694,
+      "cost": 531.6,
+      "orders": [
+        "C028",
+        "C012",
+        "C076",
+        "C079",
+        "C003",
+        "C054",
+        "C024",
+        "C080"
+      ],
+      "stops": [
+        {
+          "order": "C028",
+          "arrive": 6.3,
+          "start": 39.0,
+          "leave": 49.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C012",
+          "arrive": 58.2,
+          "start": 63.0,
+          "leave": 73.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C076",
+          "arrive": 80.1,
+          "start": 80.1,
+          "leave": 90.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "C079",
+          "arrive": 100.1,
+          "start": 100.1,
+          "leave": 110.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "C003",
+          "arrive": 113.7,
+          "start": 116.0,
+          "leave": 126.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C054",
+          "arrive": 142.1,
+          "start": 142.1,
+          "leave": 152.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "C024",
+          "arrive": 162.1,
+          "start": 162.1,
+          "leave": 172.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "C080",
+          "arrive": 181.3,
+          "start": 182.0,
+          "leave": 192.0,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V04",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 191.14213562373095,
+      "work_hours": 3.19,
+      "distance_km": 81.35,
+      "deadhead_km": 25.0,
+      "volume_m3": 66.0,
+      "load_rate": 0.412,
+      "cost": 503.4,
+      "orders": [
+        "C002",
+        "C040",
+        "C053",
+        "C026",
+        "C004"
+      ],
+      "stops": [
+        {
+          "order": "C002",
+          "arrive": 18.0,
+          "start": 50.0,
+          "leave": 60.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C040",
+          "arrive": 69.4,
+          "start": 85.0,
+          "leave": 95.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C053",
+          "arrive": 101.7,
+          "start": 101.7,
+          "leave": 111.7,
+          "late_min": 0.0
+        },
+        {
+          "order": "C026",
+          "arrive": 119.8,
+          "start": 132.0,
+          "leave": 142.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C004",
+          "arrive": 156.1,
+          "start": 156.1,
+          "leave": 166.1,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V05",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 151.37797693602212,
+      "work_hours": 2.52,
+      "distance_km": 69.38,
+      "deadhead_km": 16.97,
+      "volume_m3": 82.0,
+      "load_rate": 0.512,
+      "cost": 473.4,
+      "orders": [
+        "C027",
+        "C069",
+        "C030",
+        "C081",
+        "C050"
+      ],
+      "stops": [
+        {
+          "order": "C027",
+          "arrive": 5.0,
+          "start": 37.0,
+          "leave": 47.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C069",
+          "arrive": 54.3,
+          "start": 54.3,
+          "leave": 64.3,
+          "late_min": 0.0
+        },
+        {
+          "order": "C030",
+          "arrive": 77.6,
+          "start": 77.6,
+          "leave": 87.6,
+          "late_min": 0.0
+        },
+        {
+          "order": "C081",
+          "arrive": 103.8,
+          "start": 103.8,
+          "leave": 113.8,
+          "late_min": 0.0
+        },
+        {
+          "order": "C050",
+          "arrive": 124.4,
+          "start": 124.4,
+          "leave": 134.4,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V06",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 208.6977156035922,
+      "work_hours": 3.48,
+      "distance_km": 98.12,
+      "deadhead_km": 19.7,
+      "volume_m3": 87.0,
+      "load_rate": 0.544,
+      "cost": 545.3,
+      "orders": [
+        "C033",
+        "C029",
+        "C078",
+        "C034",
+        "C068",
+        "C077"
+      ],
+      "stops": [
+        {
+          "order": "C033",
+          "arrive": 24.8,
+          "start": 37.0,
+          "leave": 47.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C029",
+          "arrive": 61.9,
+          "start": 63.0,
+          "leave": 73.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C078",
+          "arrive": 83.4,
+          "start": 96.0,
+          "leave": 106.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C034",
+          "arrive": 111.0,
+          "start": 117.0,
+          "leave": 127.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C068",
+          "arrive": 145.4,
+          "start": 145.4,
+          "leave": 155.4,
+          "late_min": 0.0
+        },
+        {
+          "order": "C077",
+          "arrive": 160.4,
+          "start": 179.0,
+          "leave": 189.0,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V07",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 219.0553851381374,
+      "work_hours": 3.65,
+      "distance_km": 85.7,
+      "deadhead_km": 9.06,
+      "volume_m3": 151.0,
+      "load_rate": 0.944,
+      "cost": 563.9,
+      "orders": [
+        "C072",
+        "C021",
+        "C073",
+        "C094",
+        "C087",
+        "C097",
+        "C013",
+        "C058"
+      ],
+      "stops": [
+        {
+          "order": "C072",
+          "arrive": 22.5,
+          "start": 35.0,
+          "leave": 45.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C021",
+          "arrive": 49.5,
+          "start": 62.0,
+          "leave": 72.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C073",
+          "arrive": 75.2,
+          "start": 78.0,
+          "leave": 88.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C094",
+          "arrive": 108.6,
+          "start": 108.6,
+          "leave": 118.6,
+          "late_min": 0.0
+        },
+        {
+          "order": "C087",
+          "arrive": 127.8,
+          "start": 127.8,
+          "leave": 137.8,
+          "late_min": 24.8
+        },
+        {
+          "order": "C097",
+          "arrive": 142.1,
+          "start": 142.1,
+          "leave": 152.1,
+          "late_min": 0.0
+        },
+        {
+          "order": "C013",
+          "arrive": 158.5,
+          "start": 159.0,
+          "leave": 169.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C058",
+          "arrive": 175.1,
+          "start": 200.0,
+          "leave": 210.0,
+          "late_min": 0.0
+        }
+      ]
+    },
+    {
+      "vehicle": "V08",
+      "home": "D0",
+      "target": "D0",
+      "type": "同构车",
+      "depart": 0.0,
+      "return": 200.39412096807774,
+      "work_hours": 3.34,
+      "distance_km": 77.65,
+      "deadhead_km": 9.0,
+      "volume_m3": 73.0,
+      "load_rate": 0.456,
+      "cost": 541.3,
+      "orders": [
+        "C095",
+        "C099",
+        "C006",
+        "C018",
+        "C096",
+        "C060",
+        "C089"
+      ],
+      "stops": [
+        {
+          "order": "C095",
+          "arrive": 14.9,
+          "start": 39.0,
+          "leave": 49.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C099",
+          "arrive": 54.4,
+          "start": 83.0,
+          "leave": 93.0,
+          "late_min": 0.0
+        },
+        {
+          "order": "C006",
+          "arrive": 99.4,
+          "start": 99.4,
+          "leave": 109.4,
+          "late_min": 0.0
+        },
+        {
+          "order": "C018",
+          "arrive": 120.6,
+          "start": 120.6,
+          "leave": 130.6,
+          "late_min": 23.6
+        },
+        {
+          "order": "C096",
+          "arrive": 143.7,
+          "start": 143.7,
+          "leave": 153.7,
+          "late_min": 0.0
+        },
+        {
+          "order": "C060",
+          "arrive": 162.3,
+          "start": 162.3,
+          "leave": 172.3,
+          "late_min": 0.0
+        },
+        {
+          "order": "C089",
+          "arrive": 181.4,
+          "start": 181.4,
+          "leave": 191.4,
+          "late_min": 0.0
+        }
+      ]
+    }
+  ],
+  "unserved": [],
+  "metrics": {
+    "total_cost": 4296.9,
+    "route_cost": 4296.9,
+    "unserved": 0,
+    "unserved_cost": 0.0,
+    "distance_km": 678.6,
+    "deadhead_km": 137.1,
+    "deadhead_rate": 0.202,
+    "vehicles_used": 8,
+    "support_routes": 0,
+    "load_rate": 0.551,
+    "on_time_rate": 0.94,
+    "late_min": 100.2,
+    "penalty": 200.4,
+    "n_orders": 50
+  },
+  "validation": {
+    "feasible": true,
+    "n_violations": 0,
+    "violations": []
+  }
+}
