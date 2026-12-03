@@ -28,6 +28,7 @@ import argparse
 import math
 import os
 import random
+import xdrlib
 from collections import Counter
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -61,8 +62,10 @@ class CordeauData:
     customer_number: int # 算例声明的客户数量
     vehicle_number: int  # 算例声明的车队规模（VEHICLE NUMBER）
     capacity: List[float]
-    x: List[float]
-    y: List[float]
+    xd: List[float]
+    yd: List[float]
+    xc: List[float]
+    yc: List[float]
     demand: List[float]
     ready: List[int]
     due: List[int]
@@ -140,8 +143,10 @@ def parse_cordeau(path: str) -> CordeauData:
         customer_number=customer_number,
         vehicle_number=vehicle_number,
         capacity=capacity,
-        x=x,
-        y=y,
+        xd=x[customer_number:],
+        yd=y[customer_number:],
+        xc=x[:customer_number],
+        yc=y[:customer_number],
         demand=demand,
         ready=ready,
         due=due,
@@ -179,20 +184,20 @@ def cluster_order(data: CordeauData, seed: int = 0) -> List[int]:
     if total == 0:
         return []
     rng = random.Random(seed)
-    remaining = set(range(1, total + 1))
+    remaining = set(range(total))
     start = rng.choice(sorted(remaining))
     order = [start]
     remaining.discard(start)
-    sx, sy = float(data.x[start]), float(data.y[start])
+    sx, sy = float(data.xc[start]), float(data.yc[start])
     while remaining:
         nxt = min(
             remaining,
-            key=lambda i: (data.x[i] - sx) ** 2 + (data.y[i] - sy) ** 2,
+            key=lambda i: (data.xc[i] - sx) ** 2 + (data.yc[i] - sy) ** 2,
         )
         order.append(nxt)
         remaining.discard(nxt)
-        sx = sum(data.x[j] for j in order) / len(order)
-        sy = sum(data.y[j] for j in order) / len(order)
+        sx = sum(data.xc[j] for j in order) / len(order)
+        sy = sum(data.yc[j] for j in order) / len(order)
     return order
 
 
@@ -202,7 +207,7 @@ def select_indices(
     method: str = "cluster",
     seed: int = 0,
 ) -> List[int]:
-    """从算例中挑选 n 个客户（返回原始客户编号，1-based）。
+    """从算例中挑选 n 个客户（返回原始客户编号，0-based）。
     method:
         "cluster"：空间成团，逐级包含（论文主实验）
         "first"：编号从小到大
@@ -210,13 +215,13 @@ def select_indices(
     """
     total = data.n_customers
     if n is None or n >= total:
-        return list(range(1, total + 1))
+        return list(range(total))
 
     if method == "first":
-        return list(range(1, n + 1))
+        return list(range(n))
     if method == "random":
         rng = random.Random(seed)
-        return sorted(rng.sample(range(1, total + 1), n))
+        return sorted(rng.sample(range(total), n))
     if method != "cluster":
         raise ValueError(f"未知的客户选取方式：{method}")
     return sorted(cluster_order(data, seed=seed)[:n])
@@ -232,27 +237,27 @@ def assign_customers_to_depots(
     """
     MDVRPTW：客户分配到仓库，策略：欧氏距离最近仓库
     Args:
-        customer_ids: 选中客户编号列表（1-based）
+        customer_ids: 选中客户编号列表（0-based）
         data: CordeauData
     Returns:
-        dict: key=客户编号 i, value=仓库id字符串 "D0","D1"...
+        dict: key=客户编号 1,2,..., value=仓库id字符串 "D1","D2"...
     """
     assign_map = {}
-    n_cust = data.n_customers
     for cid in customer_ids:
-        cx = data.x[cid]
-        cy = data.y[cid]
+        cx = data.xc[cid]
+        cy = data.yc[cid]
         best_depot_id = None
         best_dist_sq = float("inf")
         for didx in range(data.n_depots):
-            node_idx = n_cust + 1 + didx
-            dx = data.x[node_idx]
-            dy = data.y[node_idx]
+            # print(data.n_depots)
+            # print(len(data.xd))
+            dx = data.xd[didx]
+            dy = data.yd[didx]
             dsq = (cx - dx) ** 2 + (cy - dy) ** 2
             if dsq < best_dist_sq:
                 best_dist_sq = dsq
-                best_depot_id = f"D{didx}"
-        assign_map[cid] = best_depot_id
+                best_depot_id = f"D{didx + 1}"
+        assign_map[cid + 1] = best_depot_id
     return assign_map
 
 
@@ -283,9 +288,11 @@ def _make_instance(
     """
     MDVRPTW 装配函数，同构车队：全部车辆共用同一个 vehicle_capacity
     Args:
-        assign_map: 客户 -> D0/D1/D2
+        assign_map: 客户 -> D1/D2/D3
         n_vehicles_per_depot: 每个仓库配备车辆数量
         vehicle_capacity: 全局统一车辆容积（同构）
+    Return:
+        Instance()
     """
     # 软窗：确定性哈希，保证跨规模实验一致
     soft_ids = set()
@@ -295,13 +302,13 @@ def _make_instance(
 
     depots: List[Depot] = []
     for didx in range(data.n_depots):
-        node_idx = data.n_customers + 1 + didx
-        did = f"D{didx}"
+        node_idx = data.n_customers + didx
+        did = f"D{didx + 1}"
         depots.append(Depot(
             id=did,
             name=f"{data.name}-{did}",
-            x=data.x[node_idx],
-            y=data.y[node_idx],
+            x=data.xd[didx],
+            y=data.yd[didx],
             load_min_per_m3=load_min_per_m3,
             open_min=data.ready[node_idx] + day_start,
             close_min=data.due[node_idx] + day_start,
@@ -310,7 +317,7 @@ def _make_instance(
     vehicles: List[Vehicle] = []
     vid = 1
     for didx in range(data.n_depots):
-        home_id = f"D{didx}"
+        home_id = f"D{didx + 1}"
         q = vehicle_capacity
         for _ in range(n_vehicles_per_depot):
             vehicles.append(Vehicle(
@@ -331,22 +338,22 @@ def _make_instance(
         q = float(data.demand[i])
         if q <= 0:
             raise ValueError(
-                f"{data.name}: 客户 {i} 需求量为 {q}，"
+                f"{data.name}: 客户 {i + 1} 需求量为 {q}，"
                 "本模型用 α_i·q_i 表示卸货时间，需求为 0 时无法还原服务时长"
             )
         st = float(data.service[i])
-        assigned_depot = assign_map[i]
+        assigned_depot = assign_map[i + 1]
         orders.append(Order(
-            id=f"C{i:03d}",
+            id=f"C{i + 1:03d}",
             depot=assigned_depot,
-            x=data.x[i],
-            y=data.y[i],
+            x=data.xc[i],
+            y=data.yc[i],
             volume_m3=q,
             tw_start=int(data.ready[i] + day_start),
             tw_end=int(data.due[i] + day_start),
             hard=i not in soft_ids,
             service_min_per_m3=st / q,
-            customer=f"C{i:03d}",
+            customer=f"C{i + 1:03d}",
         ))
 
     return Instance(
@@ -380,7 +387,7 @@ def build_instance(
     speed_kmh: float = 60.0,
     max_distance_km: float = 200.0,
     max_hours: Optional[float] = None,
-    soft_ratio: float = 0.0,
+    soft_ratio: float = 0.5,
     day_start: int = 0,
     detour_factor: float = 1.0,
     max_ready: Optional[float] = None,
@@ -389,11 +396,14 @@ def build_instance(
     """
     MDVRPTW 主入口，同构车队
     Args:
-        vehicles_per_depot: 每个仓库配备车辆数；None 自动估计
+        vehicles_per_depot: 每个仓库配备车辆数；None 默认取 data.n_vehicles
         vehicle_capacity: 全局统一车辆容积；None 默认取 data.capacity[0]（贴合注释约定）
     """
     if not (0.0 < capacity_ratio <= 1.0):
         raise ValueError(f"capacity_ratio 必须在 (0,1] 内，当前 {capacity_ratio}")
+    # 默认取算例车辆数
+    if vehicles_per_depot is None:
+        vehicles_per_depot = data.n_vehicles
     # 默认取算例首仓容量，兼容注释“车辆容积取算例Q”
     if vehicle_capacity is None:
         vehicle_capacity = data.capacity[0]
@@ -437,31 +447,31 @@ def build_instance(
     # 第一步：一客户一车，可行性校验
     inst = _make_instance(
         data, idxs, assign_map,
-        n_vehicles_per_depot=len(idxs),
+        n_vehicles_per_depot=vehicles_per_depot,
         **common
     )
 
-    from vrptw_core import estimate_fleet_size, pack
-    packed = pack(inst)
-    bad = [
-        packed.ids[i]
-        for i in range(1, packed.n + 1)
-        if not packed.single_feasible(i)
-    ]
-    if bad:
-        raise ValueError(
-            f"{name}: 以下客户即便单独一台车也无法在班次内服务 "
-            f"（时间窗/里程/工时/容积）：{', '.join(bad[:10])}"
-            + (" ..." if len(bad) > 10 else "")
-        )
-
-    if vehicles_per_depot is None:
-        r = estimate_fleet_size(packed)
-        n_vpd = min(len(idxs), max(r + 1, 1))
-        inst = _make_instance(data, idxs, assign_map, n_vehicles_per_depot=n_vpd,** common)
-    else:
-        n_vpd = int(vehicles_per_depot)
-        inst = _make_instance(data, idxs, assign_map, n_vehicles_per_depot=n_vpd, **common)
+    # from vrptw_core import estimate_fleet_size, pack
+    # packed = pack(inst)
+    # bad = [
+    #     packed.ids[i]
+    #     for i in range(1, packed.n + 1)
+    #     if not packed.single_feasible(i)
+    # ]
+    # if bad:
+    #     raise ValueError(
+    #         f"{name}: 以下客户即便单独一台车也无法在班次内服务 "
+    #         f"（时间窗/里程/工时/容积）：{', '.join(bad[:10])}"
+    #         + (" ..." if len(bad) > 10 else "")
+    #     )
+    #
+    # if vehicles_per_depot is None:
+    #     r = estimate_fleet_size(packed)
+    #     n_vpd = min(len(idxs), max(r + 1, 1))
+    #     inst = _make_instance(data, idxs, assign_map, n_vehicles_per_depot=n_vpd,** common)
+    # else:
+    #     n_vpd = int(vehicles_per_depot)
+    #     inst = _make_instance(data, idxs, assign_map, n_vehicles_per_depot=n_vpd, **common)
     return inst
 
 
@@ -469,14 +479,14 @@ def build_instance(
 # 四、算例画像（tabulate输出表格）
 # --------------------------------------------------------------------------- #
 def describe(data: CordeauData) -> List:
-    """返回一行基准算例数据（移除Q_raw_list）"""
+    """返回一行基准算例数据"""
     n = data.n_customers
-    total_demand = sum(data.demand[1:n+1])
-    lb = math.ceil(total_demand / min(data.capacity)) if n else 0
-    ready_min = min(data.ready[1:n+1]) if n else 0
-    ready_max = max(data.ready[1:n+1]) if n else 0
-    service_avg = (sum(data.service[1:n+1]) / n) if n else 0.0
-    tw_avg = (sum(data.due[i] - data.ready[i] for i in range(1, n + 1)) / n) if n else 0.0
+    total_demand = sum(data.demand[:n])
+    lb = math.ceil(total_demand / min(data.capacity)) if n else 0 # 容量下界？？？
+    ready_min = min(data.ready[:n]) if n else 0
+    ready_max = max(data.ready[:n]) if n else 0
+    service_avg = (sum(data.service[:n]) / n) if n else 0.0
+    tw_avg = (sum(data.due[i] - data.ready[i] for i in range(n)) / n) if n else 0.0
     return [data.name, n, data.n_depots, data.n_vehicles, total_demand, lb, ready_min, ready_max, service_avg, tw_avg]
 
 
@@ -490,15 +500,15 @@ def print_bench_table(files: Sequence[str], tablefmt="grid"):
 
 
 def print_instance_table(inst: Instance, tablefmt="grid"):
-    assign_cnt = Counter(o.depot for o in inst.orders)
-    depot_veh_count = Counter(v.home for v in inst.vehicles)
-    q = inst.vehicles[0].capacity_m3 if inst.vehicles else 0.0
+    assign_cnt = Counter(o.depot for o in inst.orders.values())
+    depot_veh_count = Counter(v.home for v in inst.vehicles.values())
+    q = next(iter(inst.vehicles.values())).capacity_m3 if inst.vehicles else 0.0
     rows = []
-    for d in inst.depots:
+    for d in inst.depots.values():
         vid_count = depot_veh_count.get(d.id, 0)
         ord_count = assign_cnt.get(d.id, 0)
         rows.append([d.id, vid_count, ord_count, f"({d.x:.1f},{d.y:.1f})", f"[{d.open_min},{d.close_min}]"])
-    print(f"\n==== 实例：{inst.name} | 单车同构容积 = {q:.2f} m³ | 软窗订单：{sum(1 for o in inst.orders if not o.hard)} ====")
+    print(f"\n==== 实例：{inst.name} | 单车同构容积 = {q:.2f} m³ | 软窗订单：{sum(1 for o in inst.orders.values() if not o.hard)} ====")
     headers = ["仓库ID", "分配车辆数", "归属订单数", "坐标", "仓库时间窗"]
     print(tabulate(rows, headers=headers, tablefmt=tablefmt))
 
@@ -507,6 +517,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Cordeau MDVRPTW 算例解析与派生算例构造（同构车队，tabulate表格）")
     ap.add_argument("--file", default=None, help="单个算例文件；缺省遍历全部")
     ap.add_argument("--n", type=int, default=None, help="客户数（派生算例）")
+    ap.add_argument("--seed", type=int, default=0, help="随机种子（聚类选点、软窗）")
     ap.add_argument("--build", action="store_true", help="构造 Instance 并打印实例明细表格")
     ap.add_argument("--fmt", default="grid", help="表格格式：grid / github（markdown，论文直接复制）")
     args = ap.parse_args(argv)
@@ -522,7 +533,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     for path in files:
         data = load_cordeau(path)
-        inst = build_instance(data, n_customers=args.n)
+        inst = build_instance(data, n_customers=args.n, seed=args.seed)
         print_instance_table(inst, tablefmt=args.fmt)
     return 0
 
