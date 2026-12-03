@@ -513,6 +513,265 @@ def print_instance_table(inst: Instance, tablefmt="grid"):
     print(tabulate(rows, headers=headers, tablefmt=tablefmt))
 
 
+# --------------------------------------------------------------------------- #
+# 绘图模块
+#
+# 注意：pyecharts 一律**不要**放在模块顶层 import。
+# 它只是绘图用的可选依赖，一旦环境里没装，顶层 import 会让整个 cordeau.py 都导入失败，
+# 连算例解析和 tabulate 表格都用不了。统一改成在绘图函数内部惰性导入。
+# --------------------------------------------------------------------------- #
+
+def plot_instance_pyecharts(inst: Instance, save_html: str = "vrp_instance.html"):
+    """用 pyecharts 画"仓库 + 客户"交互式散点图，输出可直接双击打开的 HTML。
+    Args:
+        inst: Instance 对象。
+        save_html: 输出 HTML 路径；父目录不存在会自动创建。
+    Returns:
+        pyecharts 的 Scatter 图表对象（还可以继续 .add_yaxis() 或渲染到别处）。
+    Raises:
+        ImportError: 当前解释器没装 pyecharts（会给出安装命令）。
+        ValueError: 算例里没有任何节点。
+    Note — 原来那版为什么必崩、这里为什么这么改：
+        1. **顶层 import 是隐患**：pyecharts 原先写在模块顶部，环境里没装时
+           整个 cordeau.py 都导不进来（连 tabulate 表格也用不了）。现在改为函数内导入。
+        2. **真正的崩溃点**：原代码用 EffectScatter 直接塞 ``[x, y, tip]``。
+           pyecharts 2.x 的 ``EffectScatter.add_yaxis()`` 里有这么一句::
+               y_axis = [list(z) for z in zip(self._xaxis_data, y_axis)]
+           它假定你已经调用过 ``add_xaxis()``；脚本没调用，``_xaxis_data`` 这个属性
+           根本不存在，于是 ``AttributeError: 'EffectScatter' object has no
+           attribute '_xaxis_data'``。
+        3. **修法**：
+           - 先 ``add_xaxis([])`` 把坐标系建出来。这一步不能省：不建 xAxis，
+             ``set_global_opts(xaxis_opts=...)`` 会被 pyecharts 静默忽略，
+             轴类型退回类目轴，坐标就全乱了；
+           - 换用 ``Scatter``：它在 x 轴数据为空时把 ``[x, y, tip]`` **原样透传**，
+             正好对上"每个点自带坐标 + 悬浮富文本"的需求；
+           - tooltip 用 ``JsCode`` 读 ``data[2]``，悬浮即见完整订单/仓库信息；
+           - 客户点固定大小；仓库用黑色大菱形最后添加，天然压在最上层；
+             配好图例、工具箱（可导出 PNG）与滚轮缩放。
+    """
+    try:
+        from pyecharts.charts import Scatter
+        from pyecharts import options as opts
+        from pyecharts.commons.utils import JsCode
+    except ImportError as exc:  # pragma: no cover - 取决于运行环境
+        raise ImportError(
+            "绘图需要 pyecharts，请先在当前环境安装：\n"
+            "    python -m pip install pyecharts\n"
+            "（不装也能用本文件其余功能：算例解析、tabulate 表格、matplotlib 静态图）"
+        ) from exc
+
+    depots = list(inst.depots.values())
+    orders = list(inst.orders.values())
+    if not depots and not orders:
+        raise ValueError(f"{inst.name}: 算例里没有节点，无法绘图")
+
+    # ---- 分组：客户按归属仓库 ----
+    grouped: Dict[str, List[Order]] = {}
+    for o in orders:
+        grouped.setdefault(o.depot, []).append(o)
+
+    # ========== 修改：客户点固定尺寸，不再随需求量变化 ==========
+    fixed_customer_size = 10
+    # 所有系列的悬浮文本都存在数据第 3 维，统一用这个 formatter 取出来
+    tip_formatter = JsCode("function (p) { return p.data[2]; }")
+
+    chart = Scatter(
+        init_opts=opts.InitOpts(
+            width="100%",    # 画布加宽
+            height="100vh",    # 画布加高
+            theme="light",
+            page_title=f"{inst.name} 节点分布",
+        )
+    )
+    # 关键：先建 xAxis，后面 set_global_opts 里的 xaxis_opts 才会生效
+    chart.add_xaxis([])
+
+    n_soft = sum(1 for o in orders if not o.hard)
+    chart.set_global_opts(
+        title_opts=opts.TitleOpts(
+            title=f"{inst.name} 多仓配送节点分布",
+            subtitle=(
+                f"仓库 {len(depots)} 个　订单 {len(orders)} 单"
+                f"（硬窗 {len(orders) - n_soft} / 软窗 {n_soft}）"
+            ),
+            pos_left="center",
+            pos_top="1%",
+        ),
+        xaxis_opts=opts.AxisOpts(
+            name="X 坐标 (km)",
+            type_="value",
+            is_scale=True,          # 按数据范围取轴，不强制从 0 起
+            name_location="middle",
+            name_gap=30,
+            splitline_opts=opts.SplitLineOpts(
+                is_show=True, linestyle_opts=opts.LineStyleOpts(opacity=0.25)
+            ),
+            axisline_opts=opts.AxisLineOpts(
+                linestyle_opts=opts.LineStyleOpts(color="#666")
+            ),
+        ),
+        yaxis_opts=opts.AxisOpts(
+            name="Y 坐标 (km)",
+            type_="value",
+            is_scale=True,
+            name_location="middle",
+            name_gap=45,
+            splitline_opts=opts.SplitLineOpts(
+                is_show=True, linestyle_opts=opts.LineStyleOpts(opacity=0.25)
+            ),
+            axisline_opts=opts.AxisLineOpts(
+                linestyle_opts=opts.LineStyleOpts(color="#666")
+            ),
+        ),
+        tooltip_opts=opts.TooltipOpts(
+            trigger="item",
+            is_confine=True,
+            background_color="rgba(255,255,255,0.96)",
+            border_color="#999",
+            textstyle_opts=opts.TextStyleOpts(color="#222", font_size=12),
+            formatter=tip_formatter,
+        ),
+        legend_opts=opts.LegendOpts(
+            type_="scroll",
+            orient="vertical",
+            pos_right="2%",
+            pos_top="middle",
+            item_gap=8,
+            textstyle_opts=opts.TextStyleOpts(font_size=11),
+        ),
+        toolbox_opts=opts.ToolboxOpts(is_show=True, pos_right="2%", pos_top="1%"),
+        datazoom_opts=[opts.DataZoomOpts(type_="inside")],
+    )
+    # ========== 修改：放大绘图网格区域，更大绘图空间 ==========
+    chart.options["grid"] = {
+        "left": "7%",
+        "right": "10%",   # 右侧给图例留出更大空间
+        "top": "14%",
+        "bottom": "10%",
+    }
+
+    # ---- 客户：每个仓库一个系列，一种颜色 ----
+    colors = [
+        "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
+        "#8c564b", "#e377c2", "#17becf", "#bcbd22", "#7f7f7f",
+    ]
+    for idx, depot_id in enumerate(sorted(grouped)):
+        group = grouped[depot_id]
+        data = []
+        for o in group:
+            hard_tag = "🔒 硬时间窗（必须准时）" if o.hard else "✅ 软时间窗（迟到计罚）"
+            tip = (
+                f"<b>客户 {o.id}</b><br/>"
+                f"归属仓库：{o.depot}<br/>"
+                f"坐标：({o.x:.3f}, {o.y:.3f})<br/>"
+                f"需求量：{o.volume_m3:.2f} m³<br/>"
+                f"时间窗：[{o.tw_start}, {o.tw_end}] 分钟<br/>"
+                f"卸货系数 α：{o.service_min_per_m3:.3f} min/m³<br/>"
+                f"{hard_tag}"
+            )
+            data.append([float(o.x), float(o.y), tip])
+        chart.add_yaxis(
+            series_name=f"{depot_id} 客户（{len(group)}）",
+            y_axis=data,
+            symbol="circle",
+            symbol_size=fixed_customer_size, # 固定大小
+            label_opts=opts.LabelOpts(is_show=False),
+            itemstyle_opts=opts.ItemStyleOpts(
+                color=colors[idx % len(colors)],
+                opacity=0.85,
+                border_color="#ffffff",
+                border_width=0.8,
+            ),
+        )
+
+    # ---- 仓库：最后添加，压在最上层 ----
+    depot_label = JsCode("function (p) { return p.data[3]; }")
+    depot_data = []
+    for d in depots:
+        cnt = len(grouped.get(d.id, []))
+        tip = (
+            f"<b>仓库 {d.id}</b><br/>"
+            f"坐标：({d.x:.3f}, {d.y:.3f})<br/>"
+            f"营业时间：[{d.open_min}, {d.close_min}] 分钟<br/>"
+            f"归属订单：{cnt} 单"
+        )
+        depot_data.append([float(d.x), float(d.y), tip, d.id])
+    chart.add_yaxis(
+        series_name="仓库",
+        y_axis=depot_data,
+        symbol="diamond",
+        symbol_size=24,
+        label_opts=opts.LabelOpts(
+            is_show=True, position="top", font_size=12,
+            font_weight="bold", color="#111111", formatter=depot_label,
+        ),
+        itemstyle_opts=opts.ItemStyleOpts(
+            color="#111111", border_color="#ffffff", border_width=1.5
+        ),
+    )
+
+    # ---- 落盘：父目录不存在就建，避免又一个小坑 ----
+    parent = os.path.dirname(os.path.abspath(save_html))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    chart.render(save_html)
+    print(f"[OK] 交互式图已保存至 {save_html}（浏览器打开，可缩放 / 导出 PNG）")
+    return chart
+
+
+import matplotlib.pyplot as plt
+
+def plot_instance(inst: Instance, save_path: Optional[str] = None, show: bool = True):
+    """
+    绘制 MDVRPTW 算例散点图：仓库 + 客户
+    - 仓库：黑色菱形标记
+    - 客户：按归属仓库区分颜色
+    Args:
+        inst: Instance 对象
+        save_path: 图片保存路径（如 "fig/pr01_n20.png"），None不保存
+        show: 是否弹出窗口展示
+    """
+    plt.figure(figsize=(8, 6), dpi=150)
+
+    # 仓库集合
+    depots = list(inst.depots.values())
+    # 客户按仓库分组
+    from collections import defaultdict
+    cust_by_depot = defaultdict(list)
+    for o in inst.orders.values():
+        cust_by_depot[o.depot].append(o)
+
+    # 配色
+    colors = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#7f7f7f"]
+    depot_id_list = [d.id for d in depots]
+
+    for idx, d_id in enumerate(depot_id_list):
+        d_obj = inst.depots[d_id]
+        # 画仓库
+        plt.scatter(d_obj.x, d_obj.y, marker="D", c="black", s=60, zorder=10)
+        plt.text(d_obj.x, d_obj.y, d_id, fontsize=7, ha="right")
+        # 画属于这个仓库的客户
+        customers = cust_by_depot.get(d_id, [])
+        c = colors[idx % len(colors)]
+        xs = [o.x for o in customers]
+        ys = [o.y for o in customers]
+        plt.scatter(xs, ys, color=c, s=18, alpha=0.8)
+
+    plt.xlabel("X coordinate (km)")
+    plt.ylabel("Y coordinate (km)")
+    plt.title(f"{inst.name} | Depot & Customer Nodes")
+    plt.grid(alpha=0.3, linewidth=0.4)
+    plt.axis("equal")
+
+    if save_path is not None:
+        plt.tight_layout()
+        plt.savefig(save_path, bbox_inches="tight")
+    if show:
+        plt.show()
+    plt.close()
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Cordeau MDVRPTW 算例解析与派生算例构造（同构车队，tabulate表格）")
     ap.add_argument("--file", default=None, help="单个算例文件；缺省遍历全部")
@@ -535,6 +794,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         data = load_cordeau(path)
         inst = build_instance(data, n_customers=args.n, seed=args.seed)
         print_instance_table(inst, tablefmt=args.fmt)
+        plot_instance_pyecharts(inst)
+        plot_instance(inst)
     return 0
 
 
