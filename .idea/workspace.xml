@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="修改cordeau.py，案例可构建，缺少可行性校验">
+    <list default="true" id="51f0c27a-e0ba-473e-973c-07b45025239d" name="更改" comment="修改cordeau.py，新加了pyecharts绘图">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cordeau.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/cordeau.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/vrp_instance.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/vrp_instance.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,61 +56,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000201340928767" />
-      <entry key="MS500" value="1.1151101139047137" />
-      <entry key="S2" value="1.7148033528964985" />
-      <entry key="S5" value="2.4630355918850375" />
-      <entry key="S10" value="3.038948624456692" />
-      <entry key="S30" value="3.6235136963037378" />
-      <entry key="S60" value="3.848257683115376" />
-      <entry key="M2" value="4.22825127905244" />
-      <entry key="M5" value="5.51954918517861" />
-      <entry key="M10" value="7.64331899656272" />
-      <entry key="M15" value="10.514954863745391" />
-      <entry key="M30" value="22.979849818326443" />
-      <entry key="H1" value="54.22573786884611" />
-      <entry key="H2" value="113.74913286907272" />
-      <entry key="H4" value="187.2387038169536" />
-      <entry key="D1" value="305.0794279666129" />
-      <entry key="W1" value="333.88104589818903" />
+      <entry key="MS100" value="1.0000010879171068" />
+      <entry key="MS500" value="1.0663542896302298" />
+      <entry key="S2" value="1.7508493040356439" />
+      <entry key="S5" value="2.5520726018033644" />
+      <entry key="S10" value="3.108139608065769" />
+      <entry key="S30" value="3.6524696392186686" />
+      <entry key="S60" value="3.860155038288752" />
+      <entry key="M2" value="4.3467903983507865" />
+      <entry key="M5" value="6.193989332200255" />
+      <entry key="M10" value="8.841098934239664" />
+      <entry key="M15" value="11.762539323068252" />
+      <entry key="M30" value="23.75416530409272" />
+      <entry key="H1" value="54.28092457991336" />
+      <entry key="H2" value="113.53536316167022" />
+      <entry key="H4" value="187.73843694680147" />
+      <entry key="D1" value="308.1214914431861" />
+      <entry key="W1" value="337.7310783085878" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.332785654508344E-271" />
-      <entry key="S5" value="1.010194984092604E-108" />
-      <entry key="S10" value="1.8143440613101905E-54" />
-      <entry key="S30" value="2.993784631510569E-18" />
-      <entry key="S60" value="3.4908735734948504E-9" />
-      <entry key="M2" value="1.2565153775187315E-4" />
-      <entry key="M5" value="0.07900848486869386" />
-      <entry key="M10" value="0.826584581340045" />
-      <entry key="M15" value="2.0542119655197313" />
-      <entry key="M30" value="6.310462897947974" />
-      <entry key="H1" value="15.206362926553702" />
-      <entry key="H2" value="30.460680915977342" />
-      <entry key="H4" value="47.45007797303518" />
-      <entry key="D1" value="72.2427888000574" />
-      <entry key="W1" value="77.98907854015505" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.5493121961725233E-132" />
+      <entry key="S10" value="2.882229477149515E-66" />
+      <entry key="S30" value="3.4932005827562403E-22" />
+      <entry key="S60" value="3.7708182926198315E-11" />
+      <entry key="M2" value="1.3059259454113403E-5" />
+      <entry key="M5" value="0.031942877091537675" />
+      <entry key="M10" value="0.5255783273004632" />
+      <entry key="M15" value="1.5189565590985377" />
+      <entry key="M30" value="5.4263932915626345" />
+      <entry key="H1" value="14.101015053459726" />
+      <entry key="H2" value="29.332705346091547" />
+      <entry key="H4" value="46.56323941000805" />
+      <entry key="D1" value="72.01598063283657" />
+      <entry key="W1" value="77.95405298499732" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.04095057930817423" />
-      <entry key="MS500" value="0.5879242711859008" />
-      <entry key="S2" value="1.4490772168711894" />
-      <entry key="S5" value="2.2873022260167453" />
-      <entry key="S10" value="2.923586851657739" />
-      <entry key="S30" value="3.575688025711952" />
-      <entry key="S60" value="3.82282707449486" />
-      <entry key="M2" value="4.215124358794237" />
-      <entry key="M5" value="5.592686931864397" />
-      <entry key="M10" value="8.46536771543186" />
-      <entry key="M15" value="12.564396484220259" />
-      <entry key="M30" value="29.28474642713072" />
-      <entry key="H1" value="69.42521114350059" />
-      <entry key="H2" value="144.20206158461386" />
-      <entry key="H4" value="234.68223606010076" />
-      <entry key="D1" value="377.32043131339583" />
-      <entry key="W1" value="411.8698456155341" />
+      <entry key="MS100" value="0.9726559982709424" />
+      <entry key="MS500" value="1.0603721436425035" />
+      <entry key="S2" value="1.7483353222328253" />
+      <entry key="S5" value="2.5506623228071548" />
+      <entry key="S10" value="3.107303248417377" />
+      <entry key="S30" value="3.6521436856278817" />
+      <entry key="S60" value="3.8597138656399013" />
+      <entry key="M2" value="4.345341181407606" />
+      <entry key="M5" value="6.223524312822539" />
+      <entry key="M10" value="9.36377590543952" />
+      <entry key="M15" value="13.277957000299313" />
+      <entry key="M30" value="29.17576635211696" />
+      <entry key="H1" value="68.37554790292707" />
+      <entry key="H2" value="142.86060193195704" />
+      <entry key="H4" value="234.29525224423966" />
+      <entry key="D1" value="380.1356921078919" />
+      <entry key="W1" value="415.68485257880576" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -181,7 +181,7 @@
       <workItem from="1795825569988" duration="5759000" />
       <workItem from="1795866925412" duration="4654000" />
       <workItem from="1796201418552" duration="13363000" />
-      <workItem from="1796268991722" duration="11430000" />
+      <workItem from="1796268991722" duration="12709000" />
     </task>
     <task id="LOCAL-00001" summary="添加了benchmarks">
       <option name="closed" value="true" />
@@ -303,7 +303,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796280928548</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="修改cordeau.py，新加了pyecharts绘图">
+      <option name="closed" value="true" />
+      <created>1796284280581</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796284280582</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -325,7 +333,8 @@
     <MESSAGE value="实现单仓VRPTW（待考察）" />
     <MESSAGE value="修改为MDVRPTW" />
     <MESSAGE value="修改cordeau.py，案例可构建，缺少可行性校验" />
-    <option name="LAST_COMMIT_MESSAGE" value="修改cordeau.py，案例可构建，缺少可行性校验" />
+    <MESSAGE value="修改cordeau.py，新加了pyecharts绘图" />
+    <option name="LAST_COMMIT_MESSAGE" value="修改cordeau.py，新加了pyecharts绘图" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/vrp_mdcollab$instance.coverage" NAME="instance 覆盖结果" MODIFIED="1796214783701" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
